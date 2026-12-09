@@ -1,0 +1,212 @@
+
+@font-face {
+    font-family: 'Jetbrains Mono';
+    src: url('./JetBrainsMono-Medium.woff2') format('woff2');
+    font-weight: 400;
+    font-style: swap;
+}
+
+:root {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #e2e8f0;
+    --accent: #38bdf8;
+    --border: #334155;
+}
+@media (prefers-color-scheme: light) {
+    :root {
+        --background: #fafafa;
+        --surface: #ffffff;
+        --text: #1e293b;
+        --accent: #2563eb;
+        --border: #e2e8f0;
+    }   
+}
+html {
+    background-color: var(--background);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+    min-height: 100vh;
+    font-family: 'Jetbrains Mono', monospace;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+.site-about{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+    "person person"
+    "main aside"
+    "cta cta";
+    gap: 1em;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.site-portfolio {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1em;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: var(--text);
+}
+
+.person { grid-area: person; }
+.main { grid-area: main; }
+.aside { grid-area: aside; }
+.cta { 
+    grid-area: cta; 
+
+}
+
+.site-sound-design {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1em;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: var(--text);
+}
+
+.site-sound-design .person { grid-area: person; }
+.site-sound-design .main { grid-area: main; }
+.site-sound-design .aside { grid-area: aside; }
+.site-sound-design .cta { 
+    grid-area: cta; 
+
+}
+
+.collapsible {
+    background-color: var(--background);
+    color: var(--text);
+    cursor: pointer;
+    padding: 18px;
+    width: 100%;
+    border:none;
+    text-align: left;
+    outline: none;
+    font-size: 1.2rem;
+}
+
+.active, .collapsible:hover {
+    background-color: #ccc;
+
+}
+
+.content{
+    padding: 0 18px;
+    overflow: hidden;
+    display: none;
+    background-color: var(--accent);
+    transition: max-height 0.2s ease-out;
+}
+
+.collapsible:after {
+    content: '\02C5' ;
+    font-size: 1.5rem;
+    color: gray;
+    float: right;
+    margin-left: 5px;
+}
+
+.active:after {
+    content: "^";
+}
+
+
+.index-li {
+    display: inline-block;
+    color: var(--text);
+}
+
+.subpage-button {
+    color: var(--text);
+    border: 1px solid black;
+    border-radius: 25px;
+    background-color: var(--surface);
+    padding: 10px 30px 10px 30px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.subpage-button:hover {
+    transform: scale(1.05);
+    background-color: var(--background);
+}
+
+.project { 
+    background: var(--surface);
+    border: none;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0 , 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    align-content: start;
+}
+
+.project:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+    .site-about {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+        "person"
+        "main"
+        "aside"
+        "cta";
+    }
+}
+
+.site-header {
+    grid-row: 1;
+    background: linear-gradient(135deg, var(--accent) 0%, #0ea5e9 100%);
+    color: var(--background);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+.widget-area {
+    grid-row: 3;
+    padding: 1.5rem;
+    background-color: #333333;
+    border-top: 1px solid #3d3d3d;
+}
+
+.site-footer {
+    background-color: #222222;
+    color: var(--text);
+    padding: 3rem;
+    text-align: center;
+    border-top: 1px solid #3d3d3d;
+}
+
+li {
+    padding: 5px 10px;
+    margin: 10px;
+}
+
+ul {
+    list-style-type: decimal;
+}
