@@ -22,27 +22,45 @@
         --border: #e2e8f0;
     }   
 }
+
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
 html {
     background-color: var(--background);
 }
 
-* {
-    box-sizing: border-box;
-}
+
 
 body {
+    margin: 0;
+    min-height: 100vh;
     display: grid;
     grid-template-rows: auto 1fr auto;
     line-height: 1.6;
     letter-spacing: 0.05em;
     min-height: 100vh;
+    color: var(--text);
     font-family: 'Jetbrains Mono', monospace;
     font-weight: 400;
+    
 }
 
 h1 {
-    font-size: 3rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin: 0;
 }
+
+.site-header {
+    grid-row: 1;
+    background: linear-gradient(135deg, var(--accent) 0%, #0ea5e9 100%);
+    color: var(--background);
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
 
 .site-about{
     display: grid;
@@ -51,12 +69,24 @@ h1 {
     "person person"
     "main aside"
     "cta cta";
-    gap: 1em;
+    gap: 1.25rem;
     max-width: 1200px;
     margin: 0 auto;
     background-color: var(--background);
-    color: var(--text);
+    color: var(--text)''
 }
+
+@media (max-width: 768px) {
+    .site-about {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+        "person"
+        "main"
+        "aside"
+        "cta";
+    }
+}
+
 
 .site-portfolio {
     display: grid;
@@ -70,17 +100,16 @@ h1 {
 .person { grid-area: person; }
 .main { grid-area: main; }
 .aside { grid-area: aside; }
-.cta { 
-    grid-area: cta; 
-
-}
+.cta { grid-area: cta; }
 
 .site-sound-design {
     display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    gap: 1em;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
+    padding-block: 1.5rem;
     color: var(--text);
 }
 
@@ -92,30 +121,53 @@ h1 {
 
 }
 
+.section-sound-design, .section-music-prod {
+    display: grid;
+    gap: 0.75rem;
+}
+
+
 .collapsible {
-    background-color: var(--background);
+    background-color: var(--surface);
     color: var(--text);
     cursor: pointer;
     padding: 18px;
     width: 100%;
-    border:none;
+    border: none;
+    border-bottom: 1px solid var(--border);
     text-align: left;
     outline: none;
+    font: inherit;
     font-size: 1.2rem;
+    transition: background-color 0.2s ease;
 }
 
 .active, .collapsible:hover {
-    background-color: #ccc;
+    background-color: var(--border);
 
 }
 
-.content{
-    padding: 0 18px;
+.content {
+    padding: 0 1.25rem;
     overflow: hidden;
     display: none;
-    background-color: var(--accent);
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
     transition: max-height 0.2s ease-out;
 }
+
+.content video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 260px;
+    object-fit: cover;
+    max-width: 800px;
+    border-radius: 8px;
+    background-color: #090d16;
+}
+
+
 
 .collapsible:after {
     content: '\02C5' ;
@@ -137,14 +189,15 @@ h1 {
 
 .subpage-button {
     color: var(--text);
-    border: 1px solid black;
+    border: 1px solid var(--border);
     border-radius: 25px;
     background-color: var(--surface);
-    padding: 10px 30px 10px 30px;
+    padding: 10px 30px;
     margin-left: auto;
     margin-right: auto;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .subpage-button:hover {
     transform: scale(1.05);
     background-color: var(--background);
@@ -153,12 +206,16 @@ h1 {
 .project { 
     background: var(--surface);
     border: none;
-    border-radius: 10px;
+    border-radius: 0 0 10px 10px;
     padding: 1.5rem;
-    margin: 1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0 , 0.3);
     transition: transform 0.2s, box-shadow 0.2s;
     align-content: start;
+}
+
+.project.content {
+    padding: 1.25rem;
+    margin-bottom: 0.25rem;
 }
 
 .project:hover {
@@ -166,24 +223,8 @@ h1 {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-@media (max-width: 768px) {
-    .site-about {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-        "person"
-        "main"
-        "aside"
-        "cta";
-    }
-}
-
-.site-header {
-    grid-row: 1;
-    background: linear-gradient(135deg, var(--accent) 0%, #0ea5e9 100%);
-    color: var(--background);
-    padding: 3rem 1.5rem;
-    text-align: center;
-    font-weight: bold;
+.video {
+    margin: 0 auto;
 }
 
 
@@ -195,11 +236,12 @@ h1 {
 }
 
 .site-footer {
-    background-color: #222222;
+    grid-row: 3;
+    background-color: var(--surface);
     color: var(--text);
     padding: 3rem;
     text-align: center;
-    border-top: 1px solid #3d3d3d;
+    border-top: 1px solid var(--border);
 }
 
 li {
@@ -208,5 +250,5 @@ li {
 }
 
 ul {
-    list-style-type: decimal;
+    list-style-type: disc;
 }
